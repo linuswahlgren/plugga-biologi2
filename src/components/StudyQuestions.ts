@@ -1,7 +1,7 @@
 /**
  * StudyQuestion list (Instuderingsfrågor, BUILD.md §4.8): each question collapsible, with a place to
  * write, "Visa exempelsvar", "Svaret finns i: …" links and self-grading ("Jag kan den" / "Inte än").
- * Progress at the top: "9 av 17 kan jag".
+ * Progress at the top: "9 av 17 kan jag". Questions with a `group` are listed under that heading (h2).
  */
 import { h, replace } from "../dom.ts";
 import { icon } from "../icons.ts";
@@ -105,6 +105,20 @@ export function studyQuestions(app: App, exam: Exam): HTMLElement {
     return h("li", { class: "sk-card sk-lesson", "data-study": q.id }, h("h3", { class: "sk-lesson-heading" }, head), body);
   };
 
+  // Consecutive questions with the same `group` share a heading; questions without one are listed as is.
+  const runs: { group?: string; qs: StudyQuestion[] }[] = [];
+  for (const q of qs) {
+    const last = runs[runs.length - 1];
+    if (last && last.group === q.group) last.qs.push(q);
+    else runs.push({ group: q.group, qs: [q] });
+  }
+  const lists = runs.map((run, i) => {
+    const list = h("ol", { class: "sk-plainlist sk-stack" }, run.qs.map(item));
+    if (!run.group) return list;
+    const id = `sq-group-${exam.id}-${i}`;
+    return h("section", { class: "sk-stack", "aria-labelledby": id, "data-study-group": "" }, h("h2", { class: "sk-heading", id }, run.group), list);
+  });
+
   paintSummary();
   return h(
     "div",
@@ -112,6 +126,6 @@ export function studyQuestions(app: App, exam: Exam): HTMLElement {
     h("section", { class: "sk-card sk-stack" }, summary, meter.el, h("p", { class: "sk-muted" }, sv.study.intro),
       h("div", { class: "sk-btnrow" }, h("button", { class: "sk-btn", type: "button", "data-print-button": "fragor", onclick: () => printView("fragor") }, icon("print", 18), sv.print.button)),
     ),
-    h("ol", { class: "sk-plainlist sk-stack" }, qs.map(item)),
+    lists,
   );
 }

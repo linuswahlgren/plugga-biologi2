@@ -108,6 +108,7 @@ Components that are new compared with the earlier Study Kit. They are built from
 
 ### StudyQuestion list — `StudyQuestions.ts`
 - **Anatomy:** "9 av 17 kan jag" with a bar; collapsible questions (number circle, question, "Kan jag" / "Inte än" tag). Inside: level tag, "Ditt svar" textarea (not saved), "Visa exempelsvar" → sunken box, "Svaret finns i: Del 2 · Floemet", "Jag kan den" / "Inte än".
+- **Groups:** a question with `group` (additive field) is listed under that heading (h2, `data-study-group`); consecutive questions with the same group share it. Prov 2 uses it for the sections of the teacher's document, the group task and "Fler frågor från Plugga". Without groups (Prov 1) the list is as before.
 
 ### ActivityStrip — `ActivityStrip.ts`
 - **Anatomy:** "Pluggat 4 av de senaste 7 dagarna", 28 squares (line = not studied, accent = studied, a tooltip with the date), "Pluggat 12 av de senaste 28 dagarna". `role="img"` with the 28-day summary. No streaks.

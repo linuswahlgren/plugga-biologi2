@@ -1,16 +1,16 @@
 /**
  * Prov 2: måndag 7 december 2026. Parts are added with /ny-del as the lessons are given.
- * The course document for Prov 2 ("Begrepp, läsanvisningar och frågor") has not been published
- * yet (2026-11-17). Until it is:
- *   - the reading list is the book pages the slides name (Cellbiologi del 1, bild 23 and 35;
- *     Cellens struktur och kommunikation, bild 1);
- *   - there are no concept-list themes, so `themes` is not set and the glossary groups terms by part;
- *   - the study questions are the seven questions on the group task "Bygg en modell av
- *     cellandningen" (docx), with model answers written from Del 7.
- * When the document arrives, replace the reading list, add `themes` and the document's questions
- * (continue the numbering, never renumber or reuse an id).
+ * The teacher's "Instuderingsfrågor, cellbiologi" (uploaded 2026-11-30) gives the reading list
+ * (verbatim) and 28 study questions (questions.ts). It has no concept list, so `themes` is not set
+ * and the glossary groups terms by part.
+ * Study questions, in the order shown: the teacher's document (prov2-iq08–iq35, under its own
+ * section headings), the group task "Bygg en modell av cellandningen" (prov2-iq01–iq07, below),
+ * and Plugga's extra questions (prov2-iq36 onwards). Never renumber or reuse an id.
  */
 import type { Exam } from "../../../src/types.ts";
+import { extraQuestions, teacherQuestions } from "./questions.ts";
+
+const MODEL = "Bygg en modell av cellandningen";
 
 export const prov2: Exam = {
   id: "prov2",
@@ -18,7 +18,12 @@ export const prov2: Exam = {
   topic: "Cellbiologi",
   date: "2026-12-07",
   status: "upcoming",
-  readingList: ["s. 44–46", "s. 68–80", "s. 90–98"],
+  readingList: [
+    "Biomolekyler: s. 24–43",
+    "Cellens struktur och transportsystem: s. 44–67",
+    "Cellens ämnesomsättning: s. 68–80",
+    "Cellens differentiering: s. 90–98",
+  ],
   lectures: ["Cellbiologi del 1", "Cellens struktur och kommunikation"],
   corrections: [
     {
@@ -38,8 +43,10 @@ export const prov2: Exam = {
     },
   ],
   studyQuestions: [
+    ...teacherQuestions,
     {
       id: "prov2-iq01",
+      group: MODEL,
       n: 1,
       level: "E",
       q: "Vad är syftet med cellandningen?",
@@ -52,6 +59,7 @@ Koldioxiden är en biprodukt. I laborationen jäste jästen i stället, men äve
     },
     {
       id: "prov2-iq02",
+      group: MODEL,
       n: 2,
       level: "E",
       q: "Var i cellen sker de olika delarna av processen?",
@@ -69,6 +77,7 @@ Om syre saknas sker **jäsning** i cytoplasman i stället för citronsyracykeln 
     },
     {
       id: "prov2-iq03",
+      group: MODEL,
       n: 3,
       level: "C",
       q: "Vad händer med glukoset?",
@@ -84,6 +93,7 @@ Utan syre stannar nedbrytningen efter glykolysen, och pyrodruvsyran jäses: jäs
     },
     {
       id: "prov2-iq04",
+      group: MODEL,
       n: 4,
       level: "C",
       q: "Varför behövs syre?",
@@ -98,6 +108,7 @@ Utan syre finns ingen som tar emot elektronerna. Då används inte andningskedja
     },
     {
       id: "prov2-iq05",
+      group: MODEL,
       n: 5,
       level: "A",
       q: "Vad händer med kolatomerna?",
@@ -114,6 +125,7 @@ Vid jäsning hos jäst avges en del av kolet som koldioxid, och resten hamnar i 
     },
     {
       id: "prov2-iq06",
+      group: MODEL,
       n: 6,
       level: "C",
       q: "Var bildas ATP och varför är ATP viktig?",
@@ -128,6 +140,7 @@ Vid jäsning hos jäst avges en del av kolet som koldioxid, och resten hamnar i 
     },
     {
       id: "prov2-iq07",
+      group: MODEL,
       n: 7,
       level: "C",
       q: "Vilken roll har NADH och FADH~2~?",
@@ -141,5 +154,6 @@ Vätebärarna för elektronerna till **andningskedjan** i mitokondriens inre mem
 
 Vid jäsning lämnar NADH ifrån sig sitt väte när etanol eller mjölksyra bildas, så att NAD^+^ kan användas i glykolysen igen.`,
     },
+    ...extraQuestions,
   ],
 };

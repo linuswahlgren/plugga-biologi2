@@ -139,6 +139,11 @@ export interface StudyQuestion {
   /** Lesson or part ids where the answer is taught. */
   refs: string[];
   level?: Level;
+  /**
+   * Heading the question is listed under, for example a section of the teacher's document.
+   * Consecutive questions with the same group share one heading. Additive field.
+   */
+  group?: string;
 }
 
 export interface Term {

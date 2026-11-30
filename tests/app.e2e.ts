@@ -106,9 +106,26 @@ test.describe("exam hubs", () => {
     await expect(page.locator("main h1")).toHaveText("Inför prov 2 · 7 december");
     await expect(page.locator("[data-countdown=prov2]")).toContainText("Prov 2 om 21 dagar · mån 7 dec");
     await expect(page.locator(".sk-tabs .sk-tab")).toHaveText(["Läsanvisningar", "Instuderingsfrågor", "Begreppslista", "Provsimulering", "Om materialet"]);
-    await expect(page.locator(".sk-readinglist li")).toHaveText(["s. 44–46", "s. 68–80", "s. 90–98"]);
+    await expect(page.locator(".sk-readinglist li")).toHaveText([
+      "Biomolekyler: s. 24–43",
+      "Cellens struktur och transportsystem: s. 44–67",
+      "Cellens ämnesomsättning: s. 68–80",
+      "Cellens differentiering: s. 90–98",
+    ]);
     await page.getByRole("link", { name: "Instuderingsfrågor" }).click();
-    await expect(page.locator("[data-study-known]")).toHaveText("0 av 7 kan jag");
+    await expect(page.locator("[data-study-known]")).toHaveText("0 av 47 kan jag");
+    // The teacher's sections, then the group task, then Plugga's own questions, each under a heading.
+    await expect(page.locator("[data-study-group] > h2")).toHaveText([
+      "Cellens byggstenar",
+      "Den eukaryota cellens arbetssätt, metabolism",
+      "Cellmembranet och övriga organeller",
+      "Cellers samverkan",
+      "Transport",
+      "Frågor att diskutera",
+      "Bygg en modell av cellandningen",
+      "Fler frågor från Plugga",
+    ]);
+    await expect(page.locator("[data-study-group]").first().locator("[data-study]")).toHaveCount(5);
     await page.getByRole("link", { name: "Om materialet" }).click();
     await expect(page).toHaveTitle("Om materialet – Inför prov 2 · 7 december – Biologi 2 | Plugga");
     await expect(page.locator(".sk-table tbody tr")).toHaveCount(3);
