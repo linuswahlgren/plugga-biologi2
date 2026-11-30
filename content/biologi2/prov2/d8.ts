@@ -375,8 +375,8 @@ Hos vuxna finns också **unipotenta** stamceller.
     {
       id: "d8-q02", level: "E", lesson: "d8-l1",
       q: "Vilka ämnen passerar fritt genom cellmembranet?",
-      options: ["Proteiner och stärkelse", "Glukos och aminosyror", "Små molekyler som syre och koldioxid", "Alla sorters joner"],
-      answer: "Små molekyler som syre och koldioxid",
+      options: ["Proteiner och stärkelse", "Glukos och aminosyror", "Syre och koldioxid", "Alla sorters joner"],
+      answer: "Syre och koldioxid",
       explain: "Små molekyler som syre och koldioxid passerar fritt. Större molekyler kan inte passera fritt, och kanalproteiner släpper framför allt igenom joner.",
     },
     {
@@ -445,15 +445,15 @@ Hos vuxna finns också **unipotenta** stamceller.
     {
       id: "d8-q12", level: "C", lesson: "d8-l3",
       q: "Vilken väg tar ett protein som ska lämna cellen?",
-      options: ["Golgiapparaten, ribosom, ER, exocytos", "Ribosom, strävt ER, golgiapparaten, exocytos", "Lysosom, golgiapparaten, ER, endocytos", "ER, ribosom, lysosom, exocytos"],
+      options: ["Golgiapparaten, ribosom, slätt ER, exocytos", "Ribosom, strävt ER, golgiapparaten, exocytos", "Lysosom, golgiapparaten, ER, endocytos", "Strävt ER, ribosom, lysosom, exocytos"],
       answer: "Ribosom, strävt ER, golgiapparaten, exocytos",
       explain: "Proteinet bildas vid ribosomerna på det sträva ER och bearbetas där. Det förs i en blåsa till golgiapparaten, som skickar ut det med exocytos.",
     },
     {
       id: "d8-q13", level: "C", lesson: "d8-l3",
       q: "Varför är det släta ER viktigt i leverns celler?",
-      options: ["Det bildar proteiner med sina ribosomer", "Det lagrar syre åt levern", "Det gör om skadliga fettlösliga ämnen till vattenlösliga", "Det bryter ner gamla organeller i en sur lösning"],
-      answer: "Det gör om skadliga fettlösliga ämnen till vattenlösliga",
+      options: ["Det bildar proteiner med sina ribosomer", "Det lagrar syre och socker åt levern", "Det avgiftar skadliga fettlösliga ämnen", "Det bryter ner gamla organeller i en sur lösning"],
+      answer: "Det avgiftar skadliga fettlösliga ämnen",
       explain: "Enzymer i det släta ER gör om skadliga fettlösliga ämnen till vattenlösliga, som kan lämna kroppen. Det är lysosomerna som bryter ner organeller i sur lösning.",
     },
     {
@@ -466,8 +466,8 @@ Hos vuxna finns också **unipotenta** stamceller.
     {
       id: "d8-q15", level: "C", lesson: "d8-l4",
       q: "Hur får cilier och flageller sina svängande rörelser?",
-      options: ["Aktintrådar förlängs och förkortas", "Dynein förskjuter mikrotubuli mot varandra med ATP", "Intermediära trådar drar ihop sig", "Vatten strömmar in genom aquaporiner"],
-      answer: "Dynein förskjuter mikrotubuli mot varandra med ATP",
+      options: ["Aktintrådar förlängs och förkortas i utskotten", "Dynein förskjuter mikrotubuli mot varandra", "Intermediära trådar av keratin drar ihop sig", "Vatten strömmar in och ut genom aquaporiner"],
+      answer: "Dynein förskjuter mikrotubuli mot varandra",
       explain: "Motorproteinet dynein förskjuter mikrotubuli mot varandra, och det kostar ATP. Aktintrådar som förlängs och förkortas ger amöboid rörelse.",
     },
     {
@@ -480,9 +480,9 @@ Hos vuxna finns också **unipotenta** stamceller.
     {
       id: "d8-q17", level: "C", lesson: "d8-l6",
       q: "Hur kan två celler från samma celldelning bli olika?",
-      options: ["Ämnen har olika koncentration i cellens delar, så olika gener aktiveras", "De får olika DNA vid celldelningen", "Den ena cellen förlorar sin cellkärna", "Den ena cellen får alla mitokondrierna"],
-      answer: "Ämnen har olika koncentration i cellens delar, så olika gener aktiveras",
-      explain: "En polariserad cell har olika koncentration av ämnen i olika delar. Vid delningen får de nya cellerna olika koncentrationer, och olika gener kan aktiveras i dem.",
+      options: ["Olika gener aktiveras i de två cellerna", "De får olika DNA vid celldelningen", "Den ena cellen förlorar sin cellkärna", "Den ena cellen får alla mitokondrierna"],
+      answer: "Olika gener aktiveras i de två cellerna",
+      explain: "En polariserad cell har olika koncentration av ämnen i olika delar. Vid delningen får de nya cellerna olika koncentrationer, och olika gener aktiveras i dem. DNA:t är detsamma.",
     },
     {
       id: "d8-q18", level: "A", lesson: "d8-l2",
@@ -501,8 +501,8 @@ Hos vuxna finns också **unipotenta** stamceller.
     {
       id: "d8-q20", level: "A", lesson: "d8-l5",
       q: "Ett steroidhormon ändrar vilka gener som är aktiva i en cell, fast cellen saknar en receptor för hormonet i membranet. Hur är det möjligt?",
-      options: ["Hormonet är en lipid, passerar membranet och binder till en receptor inne i cellen", "Hormonet tas in med exocytos", "Hormonet går in i cellen genom gap junctions från blodet", "Lysosomer bryter ner hormonet till sekundära budbärare"],
-      answer: "Hormonet är en lipid, passerar membranet och binder till en receptor inne i cellen",
+      options: ["Det passerar membranet och binder en receptor inne i cellen", "Hormonet tas in i cellen med hjälp av exocytos", "Hormonet går in i cellen genom gap junctions från blodet", "Lysosomer bryter ner hormonet till sekundära budbärare"],
+      answer: "Det passerar membranet och binder en receptor inne i cellen",
       explain: "Steroider är lipider. Steroidhormoner passerar cellmembranet och binder till en receptor inne i cellen, som påverkar DNA i kärnan. Exocytos för ut ämnen, det tar inte in dem.",
     },
   ],
@@ -571,7 +571,7 @@ I embryot bildas tre cellager, ektoderm, mesoderm och endoderm, som blir olika v
       q: "Beskriv cellskelettets tre sorters trådar och vad de gör.",
       solution: `**Aktintrådar** (mikrofilament) är pärlband av aktin nära cellmembranet. De ger **amöboid rörelse**, och tillsammans med motorproteinet **myosin** ger de transport i cellen, celldelning och muskelkontraktion.
 
-**Mikrotubuli** är ihåliga rör av **tubulin**. De transporterar organeller i cellen och separerar kromosomerna vid mitosen. Med motorproteinet **dynein** får de cilier och flageller att svänga.
+**Mikrotubuli** är ihåliga rör av **tubulin**. Organeller transporteras längs dem, och de separerar kromosomerna vid mitosen. Med motorproteinet **dynein** får de cilier och flageller att svänga.
 
 **Intermediära trådar** är starka buntar av fiberproteiner, till exempel **keratin**. De ger stadga och håller ihop cellerna.
 

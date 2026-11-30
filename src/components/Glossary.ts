@@ -82,7 +82,7 @@ export function glossary(app: App, exam: Exam): HTMLElement {
     "div",
     { class: "sk-stack sk-stack--4", "data-glossary": exam.id },
     h("section", { class: "sk-card sk-stack sk-noprint" },
-      h("p", { class: "sk-muted" }, sv.glossary.intro),
+      h("p", { class: "sk-muted" }, exam.themes?.length ? sv.glossary.intro : sv.glossary.introByPart),
       h("div", { class: "sk-stack sk-stack--2" },
         h("label", { class: "sk-label", for: searchInput.id }, sv.glossary.search),
         h("span", { class: "sk-inputwrap sk-inputwrap--search" }, h("span", { class: "sk-inputwrap__icon" }, icon("search", 18)), searchInput),

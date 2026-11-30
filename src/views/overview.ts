@@ -41,13 +41,20 @@ export function overviewView(app: App): ViewResult {
 
   const known = cardsKnown(c, p);
   const due = cardsDueToday(c, p, today);
-  const study = review ? studyKnown(c, review.id, p) : { known: 0, total: 0 };
+  // The tiles follow the exam students work on now: the upcoming one once it has parts (and study
+  // questions), otherwise the latest done exam.
+  const focus = upcoming && c.partsOf(upcoming.id).length ? upcoming : review;
+  const studyExam = focus?.studyQuestions?.length ? focus : review;
+  const study = studyExam ? studyKnown(c, studyExam.id, p) : { known: 0, total: 0 };
   const stats = h(
     "section",
     { class: "sk-section", "aria-labelledby": "stats-title" },
     h("h2", { class: "sk-visually-hidden", id: "stats-title" }, sv.overview.statsHeading),
     h("div", { class: "sk-stats" },
-      statTile(review ? percent(examMastery(c, review.id, p, today)) : percent(0), sv.stats.examReviewed(review?.title ?? "")),
+      statTile(
+        focus ? percent(examMastery(c, focus.id, p, today)) : percent(0),
+        focus && focus === upcoming ? sv.stats.examMastery(focus.title) : sv.stats.examReviewed(review?.title ?? ""),
+      ),
       statTile(String(known.known), sv.stats.cardsKnown, known.total ? sv.stats.of(known.total) : undefined),
       statTile(String(due), sv.stats.cardsDue),
       statTile(String(study.known), sv.stats.questionsKnown, study.total ? sv.stats.of(study.total) : undefined),

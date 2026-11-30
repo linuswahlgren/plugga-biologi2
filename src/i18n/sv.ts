@@ -89,6 +89,7 @@ export const sv = {
 
   stats: {
     examReviewed: (examTitle: string) => `${examTitle} repeterat`,
+    examMastery: (examTitle: string) => `Så mycket av ${examTitle.toLowerCase()} sitter`,
     cardsKnown: "Kort som sitter",
     cardsDue: "Kort att repetera idag",
     questionsKnown: "Instuderingsfrågor jag kan",
@@ -171,6 +172,7 @@ export const sv = {
     titleUpcoming: (examTitleLower: string, date: string) => (date ? `Inför ${examTitleLower} · ${date}` : `Inför ${examTitleLower}`),
     leadDone: (topic: string) => `Allt du behöver för att repetera ${topic.toLowerCase()}.`,
     leadUpcoming: "Här samlas allt inför provet när materialet läggs upp.",
+    leadUpcomingReady: "Allt inför provet på ett ställe: läsanvisningar, instuderingsfrågor, begrepp och provsimulering.",
     readingIntro: "Sidorna i kursboken som hör till provet, så som läraren har angett dem.",
     lecturesHeading: "Genomgångar",
     aboutIntro: "Här ser du var Plugga medvetet avviker från lektionsmaterialet och varför. Texten i Plugga följer den rättade uppgiften.",
@@ -414,6 +416,7 @@ export const sv = {
 
   glossary: {
     intro: "Alla begrepp i kursens begreppslista, ordnade efter tema.",
+    introByPart: "Alla begrepp från lektionerna, ordnade efter del.",
     search: "Sök begrepp",
     searchPlaceholder: "Skriv en del av ett begrepp",
     onlyUnknown: "Bara de jag inte kan",

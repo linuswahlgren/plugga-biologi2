@@ -121,7 +121,7 @@ export function hubView(app: App, exam: Exam, requested: HubSection | null, quer
     pageHead({
       eyebrow: sv.hub.eyebrow(c.title, exam.title),
       title: isUpcoming ? sv.hub.titleUpcoming(exam.title.toLowerCase(), exam.date ? longDayMonth(exam.date) : "") : sv.hub.titleDone(exam.title.toLowerCase()),
-      lead: isUpcoming ? sv.hub.leadUpcoming : exam.topic ? sv.hub.leadDone(exam.topic) : undefined,
+      lead: isUpcoming ? (hasParts ? sv.hub.leadUpcomingReady : sv.hub.leadUpcoming) : exam.topic ? sv.hub.leadDone(exam.topic) : undefined,
     }),
     isUpcoming ? examCountdown(app, exam) : null,
     isUpcoming && !hasParts ? null : [nav, h("div", { class: "sk-tabpanel", "data-section": section ?? "" }, body)],

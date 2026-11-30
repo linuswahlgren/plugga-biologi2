@@ -121,6 +121,17 @@ Added part by part with `/ny-del`. The material is in `material/prov2/Cellbiolog
 - **Fact-check:** two separate subagents compared Del 7 (with the hub) and Del 8 with the material and the slide pictures. Every finding was fixed except: lysosomes and programmed cell death, channels closing at high or low concentration, and peroxisomes in the endomembrane system are kept as the teacher teaches them (simplified, not wrong for the course).
 - **Tests:** the real-site specs now expect Prov 2 to have parts (overview hero "Läs Proteiner och aminosyror", the Prov 2 hub with reading list, 7 study questions and 3 corrections). `quality.e2e.ts` walks the Prov 2 hub's sections and runs axe on `#/d7/ova` and `#/prov2/fragor`.
 
+## Final check before Prov 2 (2026-11-30)
+
+Asked for by the user a week before the exam. What was checked and changed:
+
+- **Content audit** beyond `npm run check` (all eight parts): answer positions, levels, text marks, chemistry marks, card length (25 words), explanation length (3 sentences), duplicates, glossary card links, and which Prov 2 lessons the study questions cover. Only real finding: **answer-length bias**. In Del 7 the right option was the longest in 13 of 20 questions (length ratio 1.30), in Del 8 in 9 of 20. 16 items were rewritten (same right answer, distractors still wrong): now 7 and 6 of 20, ratio 1.04 and 0.99. Prov 1 is unchanged (Del 2 and Del 5 still have a mild bias, ratio 1.20; they are repetition).
+- **Consistency:** three places still had wording from before the Prov 2 fact-check ("2 ATP" without netto in d7-p5 and prov2-iq03, "transporterar organeller" in d8-p6). Fixed.
+- **Glossary search on phones:** `.sk-inputwrap` has `flex: 1 1 200px` for the answer row in Öva; inside the glossary's vertical stack the basis became a 200px height, leaving a large gap (on both hubs since Phase 5). `.sk-stack > .sk-inputwrap { flex: none; }` fixes it.
+- **Overview tiles** now follow the exam students work on: once the upcoming exam has parts, the first tile is "Så mycket av prov 2 sitter" and the study-question tile counts that exam's questions (0 av 47). Before, they showed Prov 1 (BUILD §4.9 lists "Prov 1 repeterat", written before Prov 2 had material).
+- **Wording:** the upcoming hub's lead says "Allt inför provet på ett ställe: …" once it has parts (`sv.hub.leadUpcomingReady`); a glossary without concept-list themes says "Alla begrepp från lektionerna, ordnade efter del." (`sv.glossary.introByPart`).
+- **Looked at** on a phone and a desktop (headless Chromium, local build): overview, Prov 2 hub, Del 7, a running quiz with feedback, provsimulering, glossary, Del 8 practice, cards. No console errors. Size about 600 KB (budget 700 KB).
+
 ## Phase status
 
 | Phase | Status |

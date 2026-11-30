@@ -82,7 +82,7 @@ Om syre saknas sker **jäsning** i cytoplasman i stället för citronsyracykeln 
       level: "C",
       q: "Vad händer med glukoset?",
       refs: ["d7-l4", "d7-l6"],
-      modelAnswer: `1. I **glykolysen** i cytoplasman bryts glukos (6 kol) ner till två **pyrodruvsyra** (3 kol). 2 ATP och 2 NADH bildas.
+      modelAnswer: `1. I **glykolysen** i cytoplasman bryts glukos (6 kol) ner till två **pyrodruvsyra** (3 kol). 2 ATP (netto) och 2 NADH bildas.
 2. Pyrodruvsyran tar sig in i mitokondrien. Den avger **koldioxid**, lämnar väte till en vätebärare och binds till coenzym A. **Acetyl-CoA** bildas, som för 2 kol vidare.
 3. I **citronsyracykeln** reagerar acetyl-CoA med oxalättiksyra till citronsyra. Under varvet avges två koldioxid, och NADH, FADH~2~ och ATP bildas.
 4. Vätebärarna lämnar elektronerna till **andningskedjan**. Där bildas mer ATP med ATP-syntas, och syre tar emot elektronerna så att vatten bildas.
