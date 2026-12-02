@@ -57,7 +57,7 @@ Present, and wait for the user's OK or changes:
 
 ## 7. Hub, glossary, study questions
 
-- Exam hub `content/biologi2/<exam>/hub.ts`: add what the course document gives: `topic`, `readingList` (verbatim), `lectures`, `themes` (concept-list themes in their original order), `studyQuestions` (`<exam>-iq01` …, each with `modelAnswer` and `refs` to lessons or parts), `corrections`. Continue numbering; never renumber.
+- Exam hub `content/biologi2/<exam>/hub.ts`: add what the course document gives: `topic`, `readingList` (verbatim), `lectures`, `themes` (concept-list themes in their original order), `studyQuestions` (`<exam>-iq01` …, each with `modelAnswer`, `refs` to lessons or parts and 2–5 `keyPoints` taken from the model answer: only what a good answer needs), `corrections`. Continue numbering; never renumber.
 - Glossary: terms for this exam go in `content/biologi2/<exam>/glossary.ts`, spread into `glossary` in `content/biologi2/course.ts`. A term belongs to an exam through its `week`. Ids `t-<slug>`; if that id is taken (also by another exam's term), use `t-<slug>-<exam>`. Link `lesson`, and `card` where a card practises the term.
 
 ## 8. Fact-check with a separate subagent

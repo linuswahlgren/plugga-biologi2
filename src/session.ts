@@ -7,9 +7,9 @@
  * - the state of a running session (kept in Progress.session.data) and scoring.
  */
 import type { NCard, NCourse, NPart, NQuiz } from "./course.ts";
-import type { Exam, Level, Term } from "./types.ts";
+import type { Exam, Level, StudyQuestion, Term } from "./types.ts";
 import type { Attempt, Progress } from "./store/progress.ts";
-import { isDue } from "./srs.ts";
+import { dueDate, isDue } from "./srs.ts";
 import { sv } from "./i18n/sv.ts";
 
 export type SessionKind = "kort" | "quiz";
@@ -202,7 +202,7 @@ export function quizPool(c: NCourse, p: Progress, urval: string, niva: readonly 
 }
 
 export function cardPool(c: NCourse, p: Progress, urval: string, scope: SessionScope, today: string): NCard[] {
-  if (urval === "idag") return [...c.studyCardById.values()].filter((card) => isDue(p.cards[card.id], today));
+  if (urval === "idag") return [...c.studyCardById.values()].filter((card) => isDue(p.cards[card.id], card, today));
   const [t, arg] = split(urval);
   if (t === "begrepp") {
     const seen = new Set<string>();
@@ -330,16 +330,23 @@ export function pickQuiz(pool: readonly NQuiz[], s: SessionSettings, rng: Rng = 
 /** Cards that are due come first, then new cards, then the rest (soonest due first). */
 export function pickCards(pool: readonly NCard[], s: SessionSettings, p: Progress, today: string, rng: Rng = Math.random): string[] {
   const n = sessionCount(s.antal, pool.length);
-  const rank = (card: NCard) => {
+  const due = (card: NCard) => {
     const st = p.cards[card.id];
-    return !st ? 1 : st.due <= today ? 0 : 2;
+    return st ? dueDate(st, card, today) : "";
   };
-  const indexed = pool.map((card, i) => ({ card, i, r: rank(card), due: p.cards[card.id]?.due ?? "" }));
+  const rank = (card: NCard) => (!p.cards[card.id] ? 1 : due(card) <= today ? 0 : 2);
+  const indexed = pool.map((card, i) => ({ card, i, r: rank(card), due: due(card) }));
   const keyed = s.ordning === "blandad" ? shuffle(indexed, rng) : indexed;
   keyed.sort((a, b) => a.r - b.r || (a.r === 2 ? a.due.localeCompare(b.due) : 0));
   const chosen = keyed.slice(0, n);
   if (s.ordning === "ordning") return chosen.sort((a, b) => a.i - b.i).map((x) => x.card.id);
   return interleave(groupByPart(chosen.map((x) => x.card)), rng).map((card) => card.id);
+}
+
+/** The order of a "Förhör mig" round: "Inte än" first, then not graded, "Jag kan den" last. */
+export function studyQuizOrder(qs: readonly StudyQuestion[], p: Progress, rng: Rng = Math.random): StudyQuestion[] {
+  const rank = (q: StudyQuestion) => (p.study[q.id] === "inte-an" ? 0 : p.study[q.id] === "kan" ? 2 : 1);
+  return [0, 1, 2].flatMap((r) => shuffle(qs.filter((q) => rank(q) === r), rng));
 }
 
 // ---------------------------------------------------------------- running sessions

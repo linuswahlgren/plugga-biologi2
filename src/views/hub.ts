@@ -103,7 +103,7 @@ export function hubView(app: App, exam: Exam, requested: HubSection | null, quer
   if (!section) body = emptyState(title, sv.hub.leadUpcoming);
   else if (section === "lasanvisningar") body = readingSection(exam);
   else if (section === "om") body = aboutSection(app, exam);
-  else if (section === "fragor") body = studyQuestions(app, exam);
+  else if (section === "fragor") body = studyQuestions(app, exam, query.forhor === "1");
   else if (section === "begrepp") body = glossary(app, exam);
   else body = builderFor(app, simHost!, query);
 

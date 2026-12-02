@@ -10,7 +10,7 @@ import { sv } from "../i18n/sv.ts";
 import type { App } from "../app.ts";
 import { navigate, to } from "../router.ts";
 import { plainText } from "../markup.ts";
-import { rateCard } from "../srs.ts";
+import { dueDate, rateCard } from "../srs.ts";
 import { newCardRun, requeue, shuffle, type CardRun } from "../session.ts";
 import { sessionHeader } from "../components/SessionHeader.ts";
 import { pageHead } from "../components/PageHead.ts";
@@ -30,6 +30,8 @@ export function cardRunner(app: App, host: Host, run: CardRun): { el: HTMLElemen
   const c = app.course;
   let finished = false;
   let flipped = false;
+  /** Cards answered "Jag kan den" before they were due: they keep their box (one step a day). */
+  const early = new Set<string>();
   let flipTo: (on: boolean) => void = () => {};
 
   const header = sessionHeader({ title: `${sv.session.modeCards} · ${run.label}`, counter: "", onExit: () => void exit() });
@@ -116,8 +118,12 @@ export function cardRunner(app: App, host: Host, run: CardRun): { el: HTMLElemen
   function rate(known: boolean): void {
     if (finished || !flipped) return;
     const id = run.queue[run.index];
+    const today = app.today();
+    const prev = app.store.get().cards[id];
+    const due = prev && dueDate(prev, c.studyCardById.get(id)!, today);
+    if (known && due && due > today) early.add(id);
     app.store.update((p) => {
-      p.cards[id] = rateCard(p.cards[id], known, app.today());
+      p.cards[id] = rateCard(p.cards[id], known, today, due);
     });
     run.ratings[id] = known ? "kan" : "ova";
     if (!known) requeue(run, id);
@@ -172,6 +178,7 @@ export function cardRunner(app: App, host: Host, run: CardRun): { el: HTMLElemen
           lead: rest.length ? sv.cards.doneSome : sv.cards.doneAll,
         }),
         h("div", { class: "sk-btnrow" }, again, back),
+        early.size ? h("p", { class: "sk-small sk-muted", "data-early": "" }, sv.cards.earlyNote(early.size)) : null,
         rest.length
           ? h("section", { class: "sk-stack", "aria-labelledby": "cards-rest" },
               h("h2", { class: "sk-heading", id: "cards-rest" }, sv.cards.toPractise),

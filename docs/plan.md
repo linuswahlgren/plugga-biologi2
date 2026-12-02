@@ -132,6 +132,17 @@ Asked for by the user a week before the exam. What was checked and changed:
 - **Wording:** the upcoming hub's lead says "Allt inför provet på ett ställe: …" once it has parts (`sv.hub.leadUpcomingReady`); a glossary without concept-list themes says "Alla begrepp från lektionerna, ordnade efter del." (`sv.glossary.introByPart`).
 - **Looked at** on a phone and a desktop (headless Chromium, local build): overview, Prov 2 hub, Del 7, a running quiz with feedback, provsimulering, glossary, Del 8 practice, cards. No console errors. Size about 600 KB (budget 700 KB).
 
+## Exam week (2026-12-02)
+
+The user asked for research on study platforms and study strategies, and then for the four proposals the report put before Prov 2. The report and its notes are **outside the repository**, in `C:\plugga 1\reports\` and `C:\plugga 1\research_notes\` ("Studiestrategier och plattformar för Plugga"). It also lists proposals 5–21 for after the exam.
+
+1. **The exam date steers card reviews** (`src/srs.ts`, `dueDate`). A card of an upcoming exam whose next turn would fall on the exam day or later comes back on one of the last `EXAM_WINDOW` (3) days before it, spread by card id, unless it already moved up in those days. Nothing new is saved: the stored schedule is always the ordinary one, the last step is worked out from box and due date, and from the exam day on the ordinary dates count again. `NCard.examDate` (course.ts) carries the date while the exam's `status` is `upcoming`. Everything that asks "is it due" goes through `dueDate`/`isDue`; do not compare `state.due` directly.
+2. **At most one box a day.** "Jag kan den" on a card that is not due only counts as seen; the box and the date stay. The results page says so (`sv.cards.earlyNote`). "Behöver öva" works as before. This changes BUILD §4.5, where every "Jag kan den" moved the card up.
+3. **"Förhör mig" and key points** (`StudyQuestions.ts`). One question at a time in mixed order, "Inte än" first and "Jag kan den" last (`studyQuizOrder` in session.ts); the heading is hidden and the grade buttons are missing until the model answer is shown. `#/<exam>/fragor?forhor=1` starts it. The additive field `StudyQuestion.keyPoints` (2–5 per question) is a checklist shown with the model answer; "Jag kan den" needs every point ticked. The ticks are not saved. All 47 Prov 2 questions have key points, taken from their model answers and checked by a separate subagent (44 sets revised). Prov 1's 17 questions have none and work as before.
+4. **Retrieval first in the last week** (`examWeek` in `src/recommend.ts`): due cards of the exam (from 3), unread lessons and quizzes, Mina missar, study questions not marked "Jag kan den", an exam simulation (not if one was handed in during the last two days), a mixed quiz. The day before: no new lessons, study questions or simulation.
+
+**Known wording left as is:** the card results still say "20 av 20 sitter" for cards answered "Jag kan den", although a card "sitter" from box 3 everywhere else (BUILD §4.5 copy).
+
 ## Phase status
 
 | Phase | Status |

@@ -131,7 +131,7 @@ const fixtureProv2: Exam = { id: "prov2", title: "Prov 2", date: "2026-12-07", s
 const fixtureProv1: Exam = {
   ...prov1,
   studyQuestions: [
-    { id: "prov1-xiq01", n: 1, q: "Beskriv skillnaderna mellan en växtcell och en djurcell.", refs: ["d1-l1"], level: "E", modelAnswer: "Båda celltyperna har cellmembran, cytoplasma, cellkärna och mitokondrier. Bara växtcellen har **kloroplaster**, en **cellvägg** av cellulosa och hemicellulosa, **plasmodesmer** och en **stor vakuol**." },
+    { id: "prov1-xiq01", n: 1, q: "Beskriv skillnaderna mellan en växtcell och en djurcell.", refs: ["d1-l1"], level: "E", keyPoints: ["Bara växtcellen har kloroplaster", "Bara växtcellen har cellvägg"], modelAnswer: "Båda celltyperna har cellmembran, cytoplasma, cellkärna och mitokondrier. Bara växtcellen har **kloroplaster**, en **cellvägg** av cellulosa och hemicellulosa, **plasmodesmer** och en **stor vakuol**." },
     { id: "prov1-xiq02", n: 2, q: "Hur är cellmembranet uppbyggt?", refs: ["d1-l2", "d1"], level: "C", modelAnswer: "Cellmembranet består av **fosfolipider**, proteiner och andra makromolekyler. Fosfolipiderna bildar ett dubbelt lager med de hydrofila huvudena utåt och de hydrofoba svansarna inåt." },
   ],
 };

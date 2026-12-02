@@ -184,12 +184,12 @@ Mer om hur koden är uppbyggd står i [`CLAUDE.md`](CLAUDE.md) och [`docs/`](doc
 - **Översikt** visar hur långt du har kommit, hur många dagar det är kvar till provet och vad du kan göra härnäst.
 - Varje **del** har fyra flikar:
   - **Lär dig:** korta lektioner med en snabbkoll i slutet.
-  - **Kort:** vänd kortet och säg hur väl du kunde det. Kort du kan kommer tillbaka mer sällan, kort du inte kan kommer tillbaka snart.
+  - **Kort:** vänd kortet och säg hur väl du kunde det. Kort du kan kommer tillbaka mer sällan, kort du inte kan kommer tillbaka snart. Ett kort flyttas högst ett steg per dag, och de sista dagarna före ett prov kommer provets kort tillbaka en extra gång.
   - **Quiz:** flervalsfrågor med förklaringar. I **Provläge** ser du svaren först när du lämnar in.
   - **Öva:** uppgifter där du skriver svar, räknar, sätter steg i ordning eller sätter ut namn på en bild.
 - Du väljer själv hur många kort eller frågor du vill göra, från vilka delar och på vilken nivå (E, C, A). **Snabbval** fyller i allt med ett tryck.
 - **Mina missar** samlar frågorna du har svarat fel på, så att du kan öva på dem igen.
-- Under varje prov finns **instuderingsfrågor** med exempelsvar, **begreppslistan** och en **provsimulering**.
+- Under varje prov finns **instuderingsfrågor** med exempelsvar, **begreppslistan** och en **provsimulering**. **Förhör mig** ställer instuderingsfrågorna en i taget i blandad ordning, de du inte kan först. Kryssa i vad du hade med i ditt svar, så ser du vad du behöver repetera.
 
 ### Dina framsteg
 

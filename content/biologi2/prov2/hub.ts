@@ -51,6 +51,11 @@ export const prov2: Exam = {
       level: "E",
       q: "Vad är syftet med cellandningen?",
       refs: ["d7-l3", "d7-l4"],
+      keyPoints: [
+        "Syftet är att bilda ATP",
+        "Energin tas från glukos, som bryts ner med hjälp av syre",
+        "ATP ger energi åt cellens arbete",
+      ],
       modelAnswer: `Syftet med cellandningen är att bilda **ATP**. Cellen bryter ner **glukos** med hjälp av **syre** till koldioxid och vatten och tar vara på energin i ATP.
 
 ATP behövs för att ge energi åt cellens arbete, till exempel reaktioner där produkterna har mer energi än utgångsämnena. När ATP blir ADP och fosfat frigörs energi.
@@ -64,6 +69,11 @@ Koldioxiden är en biprodukt. I laborationen jäste jästen i stället, men äve
       level: "E",
       q: "Var i cellen sker de olika delarna av processen?",
       refs: ["d7-l4", "d7-l5"],
+      keyPoints: [
+        "Glykolysen: i cytoplasman",
+        "Citronsyracykeln: i mitokondrien",
+        "Andningskedjan: i mitokondriens inre membran",
+      ],
       modelAnswer: `| Del | Var |
 | --- | --- |
 | **Glykolysen** | i cytoplasman |
@@ -82,6 +92,13 @@ Om syre saknas sker **jäsning** i cytoplasman i stället för citronsyracykeln 
       level: "C",
       q: "Vad händer med glukoset?",
       refs: ["d7-l4", "d7-l6"],
+      keyPoints: [
+        "Glykolysen: glukos blir två pyrodruvsyra",
+        "Pyrodruvsyran avger koldioxid och blir acetyl-CoA",
+        "Citronsyracykeln: koldioxid avges, och vätebärare och ATP bildas",
+        "Andningskedjan: ATP-syntas bildar mer ATP, och syret tar emot elektronerna",
+        "Glukosens kol hamnar i koldioxid, och energin tas tillvara i ATP",
+      ],
       modelAnswer: `1. I **glykolysen** i cytoplasman bryts glukos (6 kol) ner till två **pyrodruvsyra** (3 kol). 2 ATP (netto) och 2 NADH bildas.
 2. Pyrodruvsyran tar sig in i mitokondrien. Den avger **koldioxid**, lämnar väte till en vätebärare och binds till coenzym A. **Acetyl-CoA** bildas, som för 2 kol vidare.
 3. I **citronsyracykeln** reagerar acetyl-CoA med oxalättiksyra till citronsyra. Under varvet avges två koldioxid, och NADH, FADH~2~ och ATP bildas.
@@ -98,6 +115,11 @@ Utan syre stannar nedbrytningen efter glykolysen, och pyrodruvsyran jäses: jäs
       level: "C",
       q: "Varför behövs syre?",
       refs: ["d7-l5", "d7-l6"],
+      keyPoints: [
+        "Syret tar emot elektronerna i slutet av andningskedjan, och vatten bildas",
+        "Därför kan andningskedjan fortsätta pumpa protoner, och gradienten driver ATP-syntaset",
+        "Utan syre får cellen bara lite ATP, från glykolysen",
+      ],
       modelAnswer: `Syre behövs i slutet av **andningskedjan** i mitokondriens inre membran. Där tar syret emot elektronerna och bildar **vatten** med vätejoner:
 
 = O~2~ + 4 H^+^ + 4 e^–^ -> 2 H~2~O
@@ -113,6 +135,12 @@ Utan syre finns ingen som tar emot elektronerna. Då används inte andningskedja
       level: "A",
       q: "Vad händer med kolatomerna?",
       refs: ["d7-l4", "d7-l6"],
+      keyPoints: [
+        "Glukos (6 kol) blir två pyrodruvsyra med 3 kol var",
+        "Varje pyrodruvsyra avger ett kol som koldioxid",
+        "Två koldioxid avges per varv i citronsyracykeln",
+        "Totalt 6 koldioxid per glukos",
+      ],
       modelAnswer: `Glukos har **6 kol**.
 
 1. I glykolysen blir glukosen två **pyrodruvsyra** med **3 kol** var. Inga kol försvinner här.
@@ -130,6 +158,12 @@ Vid jäsning hos jäst avges en del av kolet som koldioxid, och resten hamnar i 
       level: "C",
       q: "Var bildas ATP och varför är ATP viktig?",
       refs: ["d7-l3", "d7-l4", "d7-l5", "d8-l2", "d8-l4"],
+      keyPoints: [
+        "I cytoplasman: glykolysen",
+        "I mitokondrien: citronsyracykeln och ATP-syntas i inre membranet",
+        "Energi frigörs när ATP blir ADP och fosfat",
+        "Energin driver reaktioner och annat arbete i cellen",
+      ],
       modelAnswer: `**Var:** ATP bildas i cellandningens alla tre steg:
 
 - i **glykolysen** i cytoplasman (2 ATP netto per glukos),
@@ -145,6 +179,11 @@ Vid jäsning hos jäst avges en del av kolet som koldioxid, och resten hamnar i 
       level: "C",
       q: "Vilken roll har NADH och FADH~2~?",
       refs: ["d7-l4", "d7-l5"],
+      keyPoints: [
+        "De är vätebärare och bildas när NAD^+^ och FAD tar upp väte",
+        "De för energirika elektroner till andningskedjan",
+        "Elektronernas energi pumpar ut protoner, och protongradienten driver ATP-syntaset",
+      ],
       modelAnswer: `NADH och FADH~2~ är **vätebärare**, byggda av nukleotider. De bär väte och **energirika elektroner**.
 
 - **NAD^+^** tar upp väte i glykolysen, när pyrodruvsyra blir acetyl-CoA och i citronsyracykeln, och blir **NADH**.

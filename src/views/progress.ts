@@ -76,7 +76,7 @@ export function progressView(app: App): ViewResult {
   // ---------- Cards ----------
   const boxes = boxCounts(c, p);
   const dueToday = cardsDueToday(c, p, today);
-  const dueWeek = cardsDueBy(c, p, addDays(today, 6));
+  const dueWeek = cardsDueBy(c, p, addDays(today, 6), today);
   const cardsBlock = h("section", { class: "sk-card sk-stack", "aria-labelledby": "prog-cards", "data-boxes": boxes.join(",") },
     h("h2", { class: "sk-heading", id: "prog-cards" }, sv.progress.cardsTitle),
     h("div", { class: "sk-boxes" }, boxes.map((n, i) => statTile(String(n), sv.progress.box(i + 1)))),

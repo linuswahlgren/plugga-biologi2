@@ -219,6 +219,14 @@ export function checkCourse(input: Course, opts: CheckOptions = {}): CheckResult
       checkLinksIn(q.modelAnswer, qw);
       checkChem(q.modelAnswer, qw);
       checkCopy(q.modelAnswer, qw);
+      if (q.keyPoints) {
+        if (q.keyPoints.length < 2 || q.keyPoints.length > 5) warn(qw, `Frågan har ${q.keyPoints.length} nyckelpunkter. Två till fem är lagom att kryssa i på en mobil.`);
+        for (const k of q.keyPoints) {
+          if (!k.trim()) err(qw, "En nyckelpunkt är tom.");
+          checkChem(k, qw);
+          checkCopy(k, qw);
+        }
+      }
     }
   }
 

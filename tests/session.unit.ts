@@ -1,6 +1,7 @@
 /** Unit specs (no browser): spaced repetition, session settings, sampling, Mina missar, best score, restore. */
 import { test, expect } from "@playwright/test";
-import { rateCard, INTERVALS } from "../src/srs.ts";
+import { dueDate, EXAM_WINDOW, INTERVALS, isDue, rateCard } from "../src/srs.ts";
+import { recommend } from "../src/recommend.ts";
 import {
   allocate,
   applyMissed,
@@ -16,6 +17,7 @@ import {
   restoreRun,
   scoreQuiz,
   settingsQuery,
+  studyQuizOrder,
   urvalLabel,
 } from "../src/session.ts";
 import { loadCourse } from "../src/course.ts";
@@ -41,15 +43,114 @@ function seeded(seed: number) {
 test.describe("spaced repetition (§4.5)", () => {
   test("Leitner boxes with intervals 0, 1, 3, 7 and 16 days", () => {
     expect(INTERVALS).toEqual({ 1: 0, 2: 1, 3: 3, 4: 7, 5: 16 });
+    // A card moves up one box each time it is due.
     let st = rateCard(undefined, true, TODAY);
     expect(st).toEqual({ box: 2, due: "2026-11-17", seen: 1 });
-    st = rateCard(st, true, TODAY);
-    expect(st).toMatchObject({ box: 3, due: "2026-11-19" });
-    st = rateCard(st, true, TODAY);
-    st = rateCard(st, true, TODAY);
-    expect(st).toMatchObject({ box: 5, due: "2026-12-02" });
-    expect(rateCard(st, true, TODAY).box).toBe(5);
-    expect(rateCard(st, false, TODAY)).toEqual({ box: 1, due: TODAY, seen: 5 });
+    st = rateCard(st, true, "2026-11-17");
+    expect(st).toMatchObject({ box: 3, due: "2026-11-20" });
+    st = rateCard(st, true, "2026-11-20");
+    st = rateCard(st, true, "2026-11-27");
+    expect(st).toMatchObject({ box: 5, due: "2026-12-13" });
+    expect(rateCard(st, true, "2026-12-13").box).toBe(5);
+    expect(rateCard(st, false, "2026-12-13")).toEqual({ box: 1, due: "2026-12-13", seen: 5 });
+  });
+
+  test("a card moves up at most one box a day", () => {
+    const first = rateCard(undefined, true, TODAY);
+    // Known again the same evening: the box and the date stay, only the count goes up.
+    const again = rateCard(first, true, TODAY);
+    expect(again).toEqual({ box: 2, due: "2026-11-17", seen: 2 });
+    // "Behöver öva" always counts, and a card that was due today can move up after it.
+    const failed = rateCard(again, false, TODAY);
+    expect(failed).toEqual({ box: 1, due: TODAY, seen: 3 });
+    expect(rateCard(failed, true, TODAY)).toMatchObject({ box: 2, due: "2026-11-17" });
+  });
+
+  test("an upcoming exam brings its cards back once in the days before it", () => {
+    const exam = "2026-12-07";
+    const card = { id: "d7-k01", examDate: exam };
+    const state = (box: 3 | 4 | 5, due: string) => ({ box, due, seen: 3 });
+    const inWindow = (d: string) => d >= "2026-12-04" && d <= "2026-12-06";
+    // Moved to box 4 on 2 December: the next turn would be 9 December, after the exam.
+    expect(inWindow(dueDate(state(4, "2026-12-09"), card, "2026-12-02"))).toBe(true);
+    // Moved to box 5 on 28 November: the next turn would be 14 December.
+    expect(inWindow(dueDate(state(5, "2026-12-14"), card, "2026-12-02"))).toBe(true);
+    // Due exactly on the exam day is too late as well.
+    expect(inWindow(dueDate(state(4, "2026-12-07"), card, "2026-12-02"))).toBe(true);
+    // A turn before the exam is left alone, and so is a card that moved up inside the window.
+    expect(dueDate(state(3, "2026-12-05"), card, "2026-12-02")).toBe("2026-12-05");
+    expect(dueDate(state(4, "2026-12-12"), card, "2026-12-05")).toBe("2026-12-12");
+    // Without an upcoming exam, and from the exam day on, the ordinary date counts.
+    expect(dueDate(state(4, "2026-12-09"), { id: "d7-k01" }, "2026-12-02")).toBe("2026-12-09");
+    expect(dueDate(state(4, "2026-12-09"), card, exam)).toBe("2026-12-09");
+    // The cards are spread over the whole window.
+    const days = new Set(Array.from({ length: 25 }, (_, i) => dueDate(state(5, "2026-12-14"), { id: `d7-k${String(i + 1).padStart(2, "0")}`, examDate: exam }, "2026-12-02")));
+    expect(days.size).toBe(EXAM_WINDOW);
+  });
+
+  test("a card the exam brought back can move up, and is then left alone until after the exam", () => {
+    const card = { id: "d7-k01", examDate: "2026-12-07" };
+    const st = { box: 4 as const, due: "2026-12-09", seen: 3 };
+    const due = dueDate(st, card, "2026-12-06");
+    expect(isDue(st, card, "2026-12-06")).toBe(true);
+    const next = rateCard(st, true, "2026-12-06", due);
+    expect(next).toEqual({ box: 5, due: "2026-12-22", seen: 4 });
+    // Never due again on the same day, the day before the exam included.
+    expect(isDue(next, card, "2026-12-06")).toBe(false);
+  });
+});
+
+test.describe("the exam week", () => {
+  // The test course's Prov 2 (7 December) with a third card and a study question.
+  const exam = loadCourse({
+    ...fixture,
+    exams: fixture.exams.map((e) => (e.id === "prov2" ? { ...e, studyQuestions: [{ id: "prov2-xiq01", n: 1, q: "Vad finns i cellkärnan?", modelAnswer: "Arvsmassan.", refs: ["d7-l1"] }] } : e)),
+    weeks: fixture.weeks.map((w) => (w.id === "d7" ? { ...w, cards: [...w.cards, { id: "d7-xk03", front: "Organell", back: "Del av cellen med en egen uppgift.", lesson: "d7-l1" }] } : w)),
+  });
+  const DAY = "2026-12-02";
+  const read = () => {
+    const p = emptyProgress(exam.id);
+    p.lessons["d7-l1"] = DAY;
+    p.quiz.best.d7 = 100;
+    return p;
+  };
+
+  test("before the last week the usual order counts", () => {
+    const p = read();
+    p.missed["d7-xq01"] = 0;
+    expect(recommend(exam, p, "2026-11-25").rule).toBe(4);
+  });
+
+  test("due cards, then lessons, mistakes, study questions, a simulation and a mixed quiz", () => {
+    const p = emptyProgress(exam.id);
+    expect(recommend(exam, p, DAY)).toMatchObject({ rule: 3, href: "#/d7?lektion=d7-l1" });
+    const q = read();
+    q.missed["d7-xq01"] = 0;
+    for (const id of ["d7-xk01", "d7-xk02", "d7-xk03"]) q.cards[id] = { box: 2, due: DAY, seen: 1 };
+    expect(recommend(exam, q, DAY).rule).toBe(2);
+    for (const id of ["d7-xk01", "d7-xk02", "d7-xk03"]) q.cards[id].due = "2026-12-03";
+    expect(recommend(exam, q, DAY).rule).toBe(6);
+    delete q.missed["d7-xq01"];
+    expect(recommend(exam, q, DAY)).toMatchObject({ rule: 8, href: "#/prov2/fragor?forhor=1" });
+    q.study["prov2-xiq01"] = "kan";
+    expect(recommend(exam, q, DAY).rule).toBe(4);
+    q.quiz.attempts.push({ at: `${DAY}T09:00:00.000Z`, kind: "quiz", mode: "prov", scope: "prov:prov2", parts: ["d7"], correct: 1, total: 2, counts: true });
+    expect(recommend(exam, q, DAY).rule).toBe(7);
+  });
+
+  test("the day before the exam: no new lessons and no simulation", () => {
+    expect(recommend(exam, emptyProgress(exam.id), "2026-12-06").rule).toBe(7);
+  });
+
+  test("Förhör mig asks the ones marked Inte än first and Jag kan den last", () => {
+    const qs = ["a", "b", "c", "d"].map((id, i) => ({ id, n: i + 1, q: id, modelAnswer: id, refs: [] }));
+    const p = emptyProgress(exam.id);
+    p.study.a = "kan";
+    p.study.c = "inte-an";
+    const order = studyQuizOrder(qs, p, seeded(3)).map((q) => q.id);
+    expect(order[0]).toBe("c");
+    expect(order[3]).toBe("a");
+    expect([...order].sort()).toEqual(["a", "b", "c", "d"]);
   });
 });
 

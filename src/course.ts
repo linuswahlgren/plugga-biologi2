@@ -8,6 +8,8 @@ import type { Course, Exam, Lesson, PracticeItem, QuizItem, Term, Week, CardObje
 
 export interface NCard extends CardObject {
   partId: string;
+  /** Date of the card's exam while that exam is upcoming (srs.ts dueDate). */
+  examDate?: string;
   /** True when the id was generated because the content had none. */
   generatedId?: boolean;
 }
@@ -85,11 +87,15 @@ function normalizePractice(item: PracticeItem | LegacyPracticeItem, partId: stri
 
 export function loadCourse(course: Course): NCourse {
   const examById = new Map(course.exams.map((e) => [e.id, e]));
+  const examDateOf = (examId: string) => {
+    const e = examById.get(examId);
+    return e?.status === "upcoming" ? e.date : undefined;
+  };
   const parts: NPart[] = course.weeks.map((w, i) => ({
     ...w,
     n: i + 1,
     examRef: examById.get(w.exam),
-    cards: (w.cards ?? []).map((c) => normalizeCard(c, w.id)),
+    cards: (w.cards ?? []).map((c) => ({ ...normalizeCard(c, w.id), examDate: examDateOf(w.exam) })),
     quiz: (w.quiz ?? []).map((q) => ({ ...q, partId: w.id })),
     practice: (w.practice ?? []).map((p) => normalizePractice(p, w.id)),
     lessons: w.lessons ?? [],
@@ -124,7 +130,7 @@ export function loadCourse(course: Course): NCourse {
     termsByPart.set(t.week, list);
   }
   const termCard = (t: Term): NCard =>
-    (t.card ? cardById.get(t.card) : undefined) ?? { id: t.id, front: t.term, back: t.definition, lesson: t.lesson, supplement: t.supplement, partId: t.week };
+    (t.card ? cardById.get(t.card) : undefined) ?? { id: t.id, front: t.term, back: t.definition, lesson: t.lesson, supplement: t.supplement, partId: t.week, examDate: examDateOf(partById.get(t.week)?.exam ?? "") };
   const studyCardById = new Map(cardById);
   for (const t of glossary) {
     const card = termCard(t);

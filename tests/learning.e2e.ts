@@ -457,6 +457,32 @@ test.describe("exam hub (§4.8)", () => {
     g.done();
   });
 
+  test("study questions: Förhör mig with key points", async ({ page }) => {
+    const g = guard(page);
+    await open(page, "#/prov1/fragor");
+    await page.getByRole("button", { name: "Förhör mig" }).click();
+    for (let i = 1; i <= 2; i++) {
+      await expect(page.locator("[data-study-quiz-counter]")).toHaveText(`Fråga ${i} av 2`);
+      const q = page.locator("[data-study-quiz]");
+      // Grading comes with the model answer.
+      const know = q.getByRole("button", { name: "Jag kan den" });
+      await expect(know).toBeHidden();
+      await q.getByRole("button", { name: "Visa exempelsvar" }).click();
+      const points = q.locator("[data-keypoints] input");
+      if ((await q.getAttribute("data-study-quiz")) === "prov1-xiq01") {
+        await expect(points).toHaveCount(2);
+        await expect(know).toBeDisabled();
+        for (const box of await points.all()) await box.check();
+      }
+      await expect(know).toBeEnabled();
+      await know.click();
+    }
+    await expect(page.locator("[data-study-quiz-done] h2")).toHaveText("Du kunde 2 av 2");
+    await page.getByRole("button", { name: "Till alla frågor" }).click();
+    await expect(page.locator("[data-study-known]")).toHaveText("2 av 2 kan jag");
+    g.done();
+  });
+
   test("study questions: model answer, links and self-grading", async ({ page }) => {
     await open(page, "#/prov1/fragor");
     await expect(page.locator("[data-study-known]")).toHaveText("0 av 2 kan jag");

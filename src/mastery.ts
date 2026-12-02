@@ -6,6 +6,7 @@
 import type { NCourse, NPart } from "./course.ts";
 import type { Progress } from "./store/progress.ts";
 import { todayISO } from "./format.ts";
+import { dueDate, isDue } from "./srs.ts";
 
 export type PartStatus = "notStarted" | "inProgress" | "needsReview" | "complete";
 
@@ -38,7 +39,7 @@ export function partMastery(part: NPart, p: Progress, today = todayISO()): PartM
     if (!st) continue;
     cardsSeen++;
     if (st.box >= KNOWN_BOX) cardsKnown++;
-    if (st.due <= today) cardsDue++;
+    if (isDue(st, c, today)) cardsDue++;
   }
   const bestQuiz = part.id in p.quiz.best ? p.quiz.best[part.id] : null;
   const practiceTotal = part.practice.length;
@@ -74,15 +75,16 @@ export function examMastery(c: NCourse, examId: string, p: Progress, today = tod
 
 /** Cards (including glossary terms practised as cards) due on or before `today`. */
 export function cardsDueToday(c: NCourse, p: Progress, today = todayISO()): number {
-  return cardsDueBy(c, p, today);
+  return cardsDueBy(c, p, today, today);
 }
 
-/** Cards due on or before a date. */
-export function cardsDueBy(c: NCourse, p: Progress, date: string): number {
+/** Cards due on or before a date (counted as seen from `today`). With `examId`, only that exam's cards. */
+export function cardsDueBy(c: NCourse, p: Progress, date: string, today = todayISO(), examId?: string): number {
   let n = 0;
   for (const card of c.studyCardById.values()) {
+    if (examId && c.partById.get(card.partId)?.exam !== examId) continue;
     const st = p.cards[card.id];
-    if (st && st.due <= date) n++;
+    if (st && dueDate(st, card, today) <= date) n++;
   }
   return n;
 }

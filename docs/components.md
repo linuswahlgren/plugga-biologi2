@@ -108,6 +108,8 @@ Components that are new compared with the earlier Study Kit. They are built from
 
 ### StudyQuestion list — `StudyQuestions.ts`
 - **Anatomy:** "9 av 17 kan jag" with a bar; collapsible questions (number circle, question, "Kan jag" / "Inte än" tag). Inside: level tag, "Ditt svar" textarea (not saved), "Visa exempelsvar" → sunken box, "Svaret finns i: Del 2 · Floemet", "Jag kan den" / "Inte än".
+- **Key points:** a question with `keyPoints` (additive field) shows them as checkboxes under the model answer, "Vad hade du med i ditt svar?". "Jag kan den" is disabled until every point is ticked. Not saved, not printed.
+- **Förhör mig:** one question at a time ("Fråga 3 av 47"), "Inte än" first; the group heading and the grade buttons appear with the model answer; "Hoppa över", "Avsluta förhöret" and an end card "Du kunde 31 av 47". `?forhor=1` on the hub's Instuderingsfrågor starts it.
 - **Groups:** a question with `group` (additive field) is listed under that heading (h2, `data-study-group`); consecutive questions with the same group share it. Prov 2 uses it for the sections of the teacher's document, the group task and "Fler frågor från Plugga". Without groups (Prov 1) the list is as before.
 
 ### ActivityStrip — `ActivityStrip.ts`

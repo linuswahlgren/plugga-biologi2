@@ -144,6 +144,11 @@ export interface StudyQuestion {
    * Consecutive questions with the same group share one heading. Additive field.
    */
   group?: string;
+  /**
+   * The points a full answer needs, taken from the model answer. The student ticks the ones their own
+   * answer had; "Jag kan den" needs them all. Additive field.
+   */
+  keyPoints?: string[];
 }
 
 export interface Term {
